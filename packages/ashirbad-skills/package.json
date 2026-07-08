@@ -1,32 +1,65 @@
 {
-  "name": "ashirbad-skills",
+  "name": "@ashirbad/skills",
   "version": "1.0.0",
-  "description": "CLI to install, update, and manage modular AI coding agent skills.",
+  "description": "Universal AI Skills CLI — discover, install, update, and audit modular AI coding agent skills across any editor or agent environment.",
   "type": "module",
   "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
   "bin": {
-    "ashirbad-skills": "dist/index.js"
+    "ashirbad-skills": "./dist/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc",
-    "prepublishOnly": "npm run build",
+    "dev": "tsx src/index.ts",
     "start": "node dist/index.js",
-    "dev": "tsx src/index.ts"
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "cli",
     "ai",
     "agents",
     "skills",
+    "ai-skills",
     "claude-code",
     "cursor",
-    "mcp"
+    "windsurf",
+    "cline",
+    "continue",
+    "mcp",
+    "copilot",
+    "agentic-development",
+    "developer-tools",
+    "coding-assistant"
   ],
-  "author": "Antigravity",
+  "author": {
+    "name": "Ashirbad Mandhata",
+    "url": "https://github.com/ashirbadmandhata"
+  },
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashirbadmandhata/agent-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ashirbadmandhata/agent-skills/issues"
+  },
+  "homepage": "https://github.com/ashirbadmandhata/agent-skills#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "dependencies": {
     "chalk": "^5.3.0",
     "commander": "^12.0.0",
@@ -40,8 +73,5 @@
     "@types/node": "^20.11.24",
     "tsx": "^4.7.1",
     "typescript": "^5.3.3"
-  },
-  "engines": {
-    "node": ">=18.0.0"
   }
 }

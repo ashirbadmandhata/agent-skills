@@ -1,5 +1,13 @@
 #!/usr/bin/env node
 
+import { createRequire } from 'module';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+
+const require = createRequire(import.meta.url);
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const pkg = require(join(__dirname, '..', 'package.json')) as { version: string };
+
 import { Command } from 'commander';
 import { handleInstall } from './commands/install.js';
 import { handleUpdate } from './commands/update.js';
@@ -13,7 +21,8 @@ const program = new Command();
 program
   .name('ashirbad-skills')
   .description('A modular CLI to discover, install, update, and audit AI coding agent skills.')
-  .version('1.0.0');
+  .version(pkg.version);
+
 
 program
   .command('install')

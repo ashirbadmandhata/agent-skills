@@ -1,0 +1,38 @@
+{
+  "name": "@ai-skills/registry",
+  "version": "1.0.0",
+  "description": "A production-ready collection of installable AI Agent Skills to enhance memory, reasoning, and engineering discipline.",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "main": "scripts/validate-skills.js",
+  "scripts": {
+    "validate": "node scripts/validate-skills.js",
+    "format": "prettier --write .",
+    "lint": "eslint scripts/**/*.js"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "skills",
+    "claude-code",
+    "cursor",
+    "agentic-development",
+    "mcp"
+  ],
+  "author": "Antigravity",
+  "license": "MIT",
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5",
+    "react": "^19.2.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,6 +1,7 @@
 {
   "name": "@ai-skills/registry",
   "version": "1.0.0",
+  "private": true,
   "description": "A production-ready collection of installable AI Agent Skills to enhance memory, reasoning, and engineering discipline.",
   "type": "module",
   "workspaces": [
@@ -21,24 +22,17 @@
     "agentic-development",
     "mcp"
   ],
-  "author": "Antigravity",
+  "author": {
+    "name": "Ashirbad Mandhata",
+    "url": "https://github.com/ashirbadmandhata"
+  },
   "license": "MIT",
   "dependencies": {
-    "chalk": "^5.6.2",
-    "commander": "^14.0.3",
-    "fs-extra": "^11.3.6",
-    "inquirer": "^12.11.1",
-    "js-yaml": "^4.1.0",
-    "ora": "^9.4.1"
+    "js-yaml": "^4.1.0"
   },
   "devDependencies": {
-    "@types/node": "^26.1.1",
-    "@types/react": "^19.2.17",
     "eslint": "^8.57.0",
-    "prettier": "^3.2.5",
-    "react": "^19.2.7",
-    "tsx": "^4.23.0",
-    "typescript": "^7.0.2"
+    "prettier": "^3.2.5"
   },
   "engines": {
     "node": ">=18.0.0"

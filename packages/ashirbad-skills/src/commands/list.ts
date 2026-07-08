@@ -15,14 +15,15 @@ export async function handleList() {
 
   logger.heading(`📋 Installed AI Skills (${installedSkills.length})`);
   
-  // Custom printed table formatting
-  console.log(chalk.bold('  %-25s %-15s %-25s %-30s')
-    .replace('%-25s', 'Skill Name'.padEnd(25))
-    .replace('%-15s', 'Category'.padEnd(15))
-    .replace('%-25s', 'Installed At'.padEnd(25))
-    .replace('%-30s', 'Active File Triggers'.padEnd(30))
+  // Custom printed table formatting with safe ANSI escape padding
+  const header = chalk.bold(
+    `  ${'Skill Name'.padEnd(25)} ` +
+    `${'Category'.padEnd(15)} ` +
+    `${'Installed At'.padEnd(25)} ` +
+    `${'Active File Triggers'.padEnd(30)}`
   );
-  console.log(chalk.dim('  ' + '-'.repeat(95)));
+  console.log(header);
+  console.log(chalk.dim('  ' + '-'.repeat(99)));
 
   for (const name of installedSkills) {
     const dep = manifest.dependencies[name];
@@ -30,12 +31,12 @@ export async function handleList() {
     const triggers = registrySkill ? registrySkill.triggers.join(', ') : 'unknown';
     const dateStr = new Date(dep.installedAt).toLocaleString();
 
-    console.log(`  %-25s %-15s %-25s %-30s`
-      .replace('%-25s', chalk.green(name).padEnd(25))
-      .replace('%-15s', chalk.cyan(dep.category).padEnd(15))
-      .replace('%-25s', chalk.dim(dateStr).padEnd(25))
-      .replace('%-30s', chalk.yellow(triggers).padEnd(30))
-    );
+    const paddedName = chalk.green(name) + ' '.repeat(Math.max(0, 25 - name.length));
+    const paddedCategory = chalk.cyan(dep.category) + ' '.repeat(Math.max(0, 15 - dep.category.length));
+    const paddedDate = chalk.dim(dateStr) + ' '.repeat(Math.max(0, 25 - dateStr.length));
+    const paddedTriggers = chalk.yellow(triggers) + ' '.repeat(Math.max(0, 30 - triggers.length));
+
+    console.log(`  ${paddedName} ${paddedCategory} ${paddedDate} ${paddedTriggers}`);
   }
   console.log();
 }

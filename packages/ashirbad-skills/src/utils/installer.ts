@@ -318,7 +318,8 @@ export class AgentInstaller {
     const regexEscapedStart = `# --- ASHIRBAD-SKILLS: ${skillName} START ---[\\s\\S]*?# --- ASHIRBAD-SKILLS: ${skillName} END ---`;
     const blockRegex = new RegExp(regexEscapedStart, 'g');
 
-    if (blockRegex.test(fileContent)) {
+    const startMarkerOnly = `# --- ASHIRBAD-SKILLS: ${skillName} START ---`;
+    if (fileContent.includes(startMarkerOnly)) {
       // Replace existing block
       fileContent = fileContent.replace(blockRegex, newBlock);
     } else {
